@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Babyy ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#1c1c1c,#2c2c54);
+display:flex;
+justify-content:center;
+align-items:flex-start;
+min-height:100vh;
+overflow-y:auto;
+color:white;
+padding:40px 0;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border-radius:25px;
+padding:40px;
+width:90%;
+max-width:600px;
+text-align:center;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+input{
+padding:12px;
+border-radius:25px;
+border:none;
+outline:none;
+margin-top:15px;
+width:70%;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-weight:bold;
+margin-top:20px;
+background:#ff4d6d;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.hidden{
+display:none;
+}
+
+img{
+width:230px;
+height:290px;
+object-fit:cover;
+border-radius:15px;
+margin-top:20px;
+box-shadow:0 8px 25px rgba(0,0,0,0.4);
+}
+
+#message{
+margin-top:25px;
+line-height:1.7;
+white-space:pre-line;
+}
+
+.heart{
+position:fixed;
+color:#ff4d6d;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+<body>
+
+<!-- PASSWORD PAGE -->
+<div class="card" id="login">
+<h2>Enter Our Secret Password ❤️</h2>
+<input type="password" id="pass">
+<br>
+<button onclick="checkPass()">Unlock My Heart 💌</button>
+<p id="error"></p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="card hidden" id="main">
+<div id="content"></div>
+</div>
+
+<audio id="music" loop>
+<source src="music.m4a" type="audio/mp4">
+</audio>
+
+<script>
+
+function checkPass(){
+if(document.getElementById("pass").value==="30/07"){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("main").classList.remove("hidden");
+
+let music=document.getElementById("music");
+music.volume=0.6;
+music.play().catch(()=>{});
+
+showStep1();
+}
+else{
+document.getElementById("error").innerText="Wrong password Babyy 😜";
+}
+}
+
+/* STEP 1 */
+function showStep1(){
+document.getElementById("content").innerHTML=`
+<img src="photo1.jpg">
+<h3>Will you be my forever Valentine, Babyy? 💍</h3>
+<button onclick="showStep2()">YES 💖</button>
+`;
+}
+
+/* STEP 2 */
+function showStep2(){
+document.getElementById("content").innerHTML=`
+<img src="photo2.jpg">
+<h3>Love uuhhhh my baby 🥹💖✨</h3>
+<p>Type: love you baby (you can add emojis 😘)</p>
+<input type="text" id="loveInput">
+<br>
+<button onclick="checkLove()">Submit ❤️</button>
+`;
+}
+
+/* CHECK TEXT */
+function checkLove(){
+let text=document.getElementById("loveInput").value.toLowerCase();
+if(text.includes("love") && text.includes("baby")){
+showStep3();
+}
+else{
+alert("No no Babyy 😜 type it properly 💕");
+}
+}
+
+/* STEP 3 */
+function showStep3(){
+document.getElementById("content").innerHTML=`
+<img src="photo3.jpg">
+
+<div id="message">
+You are my calm in chaos, my comfort in silence, and the most beautiful part of my every day. 💖
+
+तुझ्यासोबत असताना मनाला एक वेगळीच शांतता मिळते… जणू सगळ्या चिंता आपोआप दूर होतात. ✨
+तुझी साथ, तुझी काळजी आणि तुझं असणं माझ्यासाठी खूप खास आहे. 🤍
+कधी कधी काही बोलायची गरज नसते, कारण तुझी फक्त जवळीकच पुरेशी असते. 💕
+
+No matter what happens, my heart chooses you every single day. 💞
+Being with you feels right, feels warm, feels like home. 🏡❤️
+</div>
+
+<h3 style="margin-top:20px;">Forever Yours ❤️</h3>
+
+<h2 style="margin-top:15px; color:#ffd1dc;">
+Thank youuu for being mine Babyy 🥹💖✨
+</h2>
+`;
+
+celebrate();
+}
+
+/* HEART CELEBRATION */
+function celebrate(){
+for(let i=0;i<60;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+20+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+}
+}
+
+</script>
+
+</body>
+</html>
+
